@@ -160,7 +160,7 @@ class ModelsDeployment(BaseModel):
         ),
     )
     health_check_request_timeout: float = Field(
-        10.0,
+        20.0,
         description="HTTP timeout in seconds for each /readyz health check request to a model",
         gt=0,
         examples=[10.0, 20.0, 30.0],
@@ -282,7 +282,7 @@ class LabelsConfig(BaseModel):
 
     These labels are used for:
     - Identifying CogStack ModelServe containers (CMS labels)
-    - Marking containers as managed by the gateway (CMG labels)
+    - Marking containers as managed  by the gateway (CMG labels)
     - Tracking TTL and other metadata
     """
 
