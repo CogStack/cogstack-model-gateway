@@ -192,6 +192,12 @@ def test_config_models_deployment():
     assert config.models.deployment.manual.allow_ttl_override is True
 
     assert hasattr(config.models.deployment, "static")
+    assert config.models.deployment.health_check_request_timeout == 20.0
+
+    custom_config = Config.model_validate(
+        {"models": {"deployment": {"health_check_request_timeout": 30.0}}}
+    )
+    assert custom_config.models.deployment.health_check_request_timeout == 30.0
 
 
 def test_config_labels():
