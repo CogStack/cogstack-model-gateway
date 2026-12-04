@@ -72,7 +72,8 @@
                 "require_model_uri_validation": false
             },
             "static": {},
-            "use_ip_addresses": false
+            "use_ip_addresses": false,
+            "health_check_request_timeout": 20.0
         }
     },
     "labels": {
