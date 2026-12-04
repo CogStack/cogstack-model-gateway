@@ -159,6 +159,12 @@ class ModelsDeployment(BaseModel):
             " Docker network."
         ),
     )
+    health_check_request_timeout: float = Field(
+        10.0,
+        description="HTTP timeout in seconds for each /readyz health check request to a model",
+        gt=0,
+        examples=[10.0, 20.0, 30.0],
+    )
 
 
 class ModelsConfig(BaseModel):
